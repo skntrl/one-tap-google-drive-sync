@@ -1,0 +1,29 @@
+{
+  "name": "one-tap-drive-sync",
+  "version": "1.0.0",
+  "description": "100% free, zero-server, cross-platform Google Drive sync with built-in portable version history and deferred conflict resolution.",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "obsidian",
+    "google-drive",
+    "sync",
+    "version-control"
+  ],
+  "author": "One-Tap Drive Sync Contributors",
+  "license": "MIT",
+  "devDependencies": {
+    "@codemirror/state": "^6.4.1",
+    "@codemirror/view": "^6.34.0",
+    "@types/node": "^20.11.0",
+    "esbuild": "^0.24.0",
+    "obsidian": "latest",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  }
+}

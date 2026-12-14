@@ -1,0 +1,9 @@
+{
+    "id": "one-tap-drive-sync",
+    "name": "One-Tap Google Drive Sync",
+    "version": "1.0.0",
+    "minAppVersion": "1.4.0",
+    "description": "100% free, zero-server, cross-platform Google Drive sync using your own OAuth credentials, with built-in portable version history and deferred conflict resolution.",
+    "author": "One-Tap Drive Sync Contributors",
+    "isDesktopOnly": false
+}
