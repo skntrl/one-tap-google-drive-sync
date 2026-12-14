@@ -1,170 +1,222 @@
-# One-Tap Drive Sync — Setup & User Guide
+# Easy Setup Guide — One-Tap Google Drive Sync
 
-**One-Tap Drive Sync** is a 100% free, zero-server, cross-platform Obsidian Community Plugin that syncs your vault directly with your own Google Drive using your own free Google Cloud OAuth credentials.
-
-- **Zero developer servers:** Every network request goes directly from Obsidian to Google (`oauth2.googleapis.com` and `www.googleapis.com`).
-- **Privacy by design:** Uses only Google's non-sensitive `drive.file` scope, isolating everything inside `ObsidianSync/<VaultName>/`. The plugin cannot read, list, modify, or delete any other file in your Google Drive.
-- **Portable version history:** Every edit and conflict is compressed and stored in `.sync-history/` right inside your vault so history travels across devices and survives Gmail account switches.
+Welcome! This guide walks you through setting up **One-Tap Google Drive Sync** step by step in plain English. Even if you have never touched Google Cloud Console before, just follow one box at a time and you will be syncing in minutes.
 
 ---
 
-## Part 1: Create Your Free Google Cloud Credentials (One-Time, ~5 Minutes)
+> ### What You Need
+> - **Cost:** **$0 forever** (Google Cloud Console does **not** ask for a credit card or billing account for Google Drive!)
+> - **Domain or website:** **None required** (you will just paste a free GitHub link)
+> - **Time needed:** **About 10 minutes once**, then **1 tap** to sync forever
 
-> **No credit card or billing account is required.** Google Cloud OAuth & the Google Drive API are free for personal usage quotas.
+---
 
-### Step 1: Create a Brand-New Google Cloud Project
-> **Important:** Always create a **brand-new, dedicated project** for Obsidian sync. Do **not** reuse an old Firebase or web app project that already has OAuth **App domain** or `docs.google.com` entries in Branding—reusing an existing project often triggers `Application home page must not be empty` and `Missing domain: google.com` errors.
+## Part 1: Get Your Free Google Key (5 Minutes, Do Once)
 
-1. Open the [Google Cloud Console](https://console.cloud.google.com/) and sign in with your Google account.
-2. Click the project selector dropdown in the top bar and click **New Project**.
-3. Name it something clear (for example, `Obsidian Drive Sync`) and click **Create** (leave Organization as *No organization* if asked).
-4. Make sure your newly created project is selected in the top bar project dropdown.
+Think of this step like making your own private house key for Google Drive so nobody else's server ever touches your notes. You only do this **once**, and you can reuse the exact same **Client ID** and **Client Secret** on your computer, laptop, and phone!
 
-### Step 2: Enable the Google Drive API
-1. Use the top search bar (`Search (/) for resources, docs, products, and more`) to search for **Google Drive API**.
-2. Click **Google Drive API**, then click **Enable**.
+### Step 1 — Create a Free Google Cloud Project
+1. Open [console.cloud.google.com](https://console.cloud.google.com/) in your browser and sign in with your Gmail account.
+2. Click the project dropdown button at the very top-left (next to **Google Cloud**) and click **New Project**.
+3. Type `Obsidian Sync` for the **Project name** and click **Create** (leave Organization as *No organization* if asked).
+4. Make sure `Obsidian Sync` is selected in that top-left project dropdown.
+5. Click the big search bar at the top, type **Google Drive API**, click **Google Drive API**, and click the blue **Enable** button.
 
-### Step 3: Initialize Google Auth Platform & Branding
-1. Open **☰ → Google Auth Platform → Overview** (or search **Google Auth Platform** in the top bar).
-2. If you see *"Google Auth Platform not configured yet"*, click **Get started** and complete the quick wizard:
-   - **App Information:** Enter **App name** (`One-Tap Drive Sync`) and choose your Gmail for **User support email**.
-   - **Audience:** Select **External**.
-   - **Contact Information:** Enter your Gmail address.
-   - **Finish:** Accept the Google API Services User Data Policy and click **Create**.
-3. Open **Branding** in the **Google Auth Platform** left sidebar (`Overview` → `Branding` → `Audience` → `Clients` → `Data Access` → `Verification Center` → `Settings`):
-   - **App information:** Confirm **App name** (`One-Tap Drive Sync`) and **User support email** (your Gmail).
-   - **App logo:** **Leave this blank (do NOT upload a logo).** As Google notes on this screen, uploading a logo forces verification requirements once you publish out of Testing mode.
-   - **App domain & Authorized domains:**
-     - Google Auth Platform requires **Application home page** and **Authorized domains** whenever **In production** is active (or when a privacy link is filled in). Fill them out for free with zero servers:
-       - **Application home page:** Enter your GitHub repository or GitHub Pages URL (e.g., `https://github.com/<your-username>/one-tap-drive-sync` or `https://<your-username>.github.io/one-tap-drive-sync/`).
-       - **Application privacy policy link:** Enter a public link to your privacy note—either on GitHub (e.g., `https://github.com/<your-username>/one-tap-drive-sync/blob/main/PRIVACY.md` or your GitHub URL) or a public Google Doc (`https://docs.google.com/document/d/...`).
-       - **Authorized domains:** Click **+ Add domain** and add **`github.com`** (and **`github.io`** if using GitHub Pages), plus **`google.com`** if your privacy policy URL uses `docs.google.com` (this satisfies Google's `Missing domain: google.com` check).
-   - **Developer contact information** (at the bottom): Enter your Gmail address, then click **Save**.
-   - **Right-hand "Verification status" panel:** Ignore *"Your branding needs to be verified before it can be shown to users."* and **do NOT click `Verify branding`**.
+> **How to Check It Worked:** After a few seconds, the page shows **API Enabled** (or a **Disable API** button) for Google Drive API, and the top-left bar says `Obsidian Sync`.
 
-### Step 4: Set Publishing Status to External → In production under Audience
-> **Why this matters:** In **Testing** mode, Google expires OAuth refresh tokens every **7 days**, forcing you to sign in again every week. Setting Publishing status to **In production** keeps your refresh tokens working indefinitely without weekly sign-outs!
+---
 
-1. In the **Google Auth Platform** left sidebar, click **Audience**.
-2. Confirm **User type** is **External**.
-3. Under **Publishing status**, click **Publish app** and confirm switching to **In production**.
-4. **Do NOT submit in Verification Center:** Leave **Verification Center** untouched—you do not need Google verification for your own personal project. When signing in the first time, Google may display *"Google hasn't verified this app"*—simply click **Advanced → Go to One-Tap Drive Sync (unsafe)** → **Continue**.
-5. *(Optional zero-domain fallback: if you prefer not to enter any App domain URLs, you may leave **Audience** in **Testing** and add your Gmail under **Test users**; the plugin preserves your credentials and Drive mappings and will prompt a 1-tap **Sign in with Google** renewal every 7 days when the Testing token expires.)*
+### Step 2 — Set Audience to "In Production" (Stops Weekly Logouts)
+1. Click the **☰** menu at the top-left (or use the top search bar) and go to **Google Auth Platform → Overview**.
+   - If you see a **"Get started"** button, click it, type `One-Tap Google Drive Sync` for App name, choose your Gmail, pick **External**, enter your Gmail for Contact Information, agree, and click **Create**.
+2. In the left sidebar under **Google Auth Platform**, click **Audience**.
+3. Make sure **User type** is set to **External** and save if asked.
+4. Under **Publishing status**, click **Publish app** and confirm.
+5. **Publishing status** should now say **In production**.
 
-### Step 5: Add Only the `drive.file` Scope under Data Access
-1. In the **Google Auth Platform** left sidebar, click **Data Access**.
+> **Why we do this:** If you leave it in "Testing", Google logs you out every 7 days. Switching to **In production** stops those weekly logouts—and because this key is only for you, you do **not** need to verify your brand!
+
+> **How to Check It Worked:** Under **Audience → Publishing status**, you see **In production**.
+
+---
+
+### Step 3 — Fill Out Branding (No Custom Domain Needed)
+1. In the left sidebar under **Google Auth Platform**, click **Branding**.
+2. Fill in these fields:
+   - **App name:** `One-Tap Google Drive Sync`
+   - **User support email:** pick your Gmail address from the dropdown.
+   - **App logo:** **Leave this completely blank** (do not upload an image).
+   - **Application home page:** paste:
+     ```text
+     https://github.com/skntrl/one-tap-google-drive-sync
+     ```
+     *(If you forked this repo to your own GitHub account, you can paste your own GitHub repo link instead.)*
+   - **Application privacy policy link:** paste:
+     ```text
+     https://github.com/skntrl/one-tap-google-drive-sync/blob/main/PRIVACY.md
+     ```
+     *(Or your own fork's `PRIVACY.md` link.)*
+   - **Authorized domains:** click **+ Add domain**, type `github.com`, and press Enter.
+   - **Developer contact information** (at the bottom): type your Gmail address.
+3. Click **Save** at the bottom.
+4. **Ignore the box on the right** that says *"Your branding needs to be verified before it can be shown to users"* and **do NOT click `Verify branding`**.
+
+> **How to Check It Worked:** You see a green "Saved" message (or **Save** becomes grayed out) with zero red errors on the page.
+
+---
+
+### Step 4 — Lock Permissions to Only Your Obsidian Folder
+1. In the left sidebar under **Google Auth Platform**, click **Data Access**.
 2. Click **Add or remove scopes**.
-3. Filter for `drive.file` and check ONLY:
-   - **`https://www.googleapis.com/auth/drive.file`** (*"See, edit, create, and delete only the specific Google Drive files you use with this app"*).
-4. **Do NOT add** `drive`, `drive.readonly`, or `drive.metadata`.
-5. Click **Update**, then click **Save** at the bottom of the **Data Access** page.
+3. In the filter box, type `drive.file`.
+4. Check **ONLY** the box for:
+   - `https://www.googleapis.com/auth/drive.file` (*"See, edit, create, and delete only the specific Google Drive files you use with this app"*).
+   - **Do NOT check** any other Drive permission (`drive`, `drive.readonly`, or `drive.metadata`).
+5. Click **Update**, then scroll down and click **Save**.
 
-### Step 6: Create a "TVs and Limited Input devices" Client under Clients
-1. In the **Google Auth Platform** left sidebar, click **Clients**.
+> **Why this keeps your Drive safe:** The `drive.file` permission guarantees this plugin can **only** touch its own `ObsidianSync` folder. It is technically impossible for it to read, change, or delete any of your other Google Drive photos, schoolwork, or documents!
+
+> **How to Check It Worked:** Under **Data Access → Your non-sensitive scopes**, you see `.../auth/drive.file` listed.
+
+---
+
+### Step 5 — Create Your Client ID and Client Secret
+1. In the left sidebar under **Google Auth Platform**, click **Clients**.
 2. Click **+ Create client**.
-3. Under **Application type**, select **TVs and Limited Input devices**.
-   - *(This flow requires zero redirect URIs, zero localhost servers, and works identically on desktop and mobile!)*
-4. Give it a name (e.g., `Obsidian Sync`) and click **Create**.
-5. Copy both values shown in the dialog:
-   - **Client ID** (looks like `123456789-xxxx.apps.googleusercontent.com`)
-   - **Client Secret** (looks like `GOCSPX-...`)
+3. Set **Application type** to **TVs and Limited Input devices**.
+4. Leave **"Use this client for an AI-powered agent"** **unchecked**.
+5. Give it any name (like `My Obsidian Sync`) and click **Create**.
+6. A popup shows two important keys—copy and save both somewhere safe (like a text note):
+   - **Client ID** (ends in `.apps.googleusercontent.com`)
+   - **Client Secret** (starts with `GOCSPX-`)
 
-> Keep these two values handy—you will paste them into Obsidian once per device. You can reuse the **same** Client ID and Client Secret on all of your devices (Linux, Windows, macOS, Android, iOS).
-> *(Note: **Google Auth Platform → Overview** displays your free daily **OAuth token grant rate** limit—10,000 grants/day by default. If your console displays the legacy **APIs & Services** layout instead, **Branding/Audience/Data Access** correspond to **OAuth consent screen**, and **Clients** corresponds to **Credentials**.)*
+> **Important Wait Tip:** Google can sometimes take **up to 5 minutes** to turn on a brand-new key. If sign-in gives an `invalid_client` error right away, wait 5 minutes and try again!
 
----
-
-## Part 2: Install the Plugin (`main.js`, `manifest.json`, `styles.css`)
-
-If you downloaded a release (or built locally with `npm install && npm run build`), you need three files:
-- `main.js`
-- `manifest.json`
-- `styles.css`
-
-Inside your Obsidian vault folder, locate (or create) the plugin directory:
-
-```text
-<YourVaultFolder>/.obsidian/plugins/one-tap-drive-sync/
-```
-
-Copy `main.js`, `manifest.json`, and `styles.css` directly into that folder.
-
-### Where to Find Your Vault Folder by Platform
-
-- **Linux:**
-  - Open your vault folder in your file manager (or terminal), e.g. `~/Documents/MyVault/.obsidian/plugins/one-tap-drive-sync/`.
-  - Press `Ctrl + H` in most Linux file managers to show hidden `.obsidian` folders.
-- **Windows:**
-  - Open File Explorer to your vault folder, e.g. `C:\Users\<You>\Documents\MyVault\.obsidian\plugins\one-tap-drive-sync\`.
-  - In File Explorer, click **View → Show → Hidden items** if `.obsidian` is hidden.
-- **macOS:**
-  - Open Finder to your vault folder, e.g. `~/Documents/MyVault/.obsidian/plugins/one-tap-drive-sync/`.
-  - Press `Cmd + Shift + .` (Period) in Finder to toggle hidden `.obsidian` folders.
-- **Android (and iOS):**
-  - Copy the `one-tap-drive-sync` folder (containing `main.js`, `manifest.json`, and `styles.css`) into `<YourVaultFolder>/.obsidian/plugins/one-tap-drive-sync/` using your device's file manager (e.g., *Files* / *Material Files* on Android with "Show hidden files" enabled, or via USB/ADB/cloud transfer into the vault folder).
-  - *(Note: On Obsidian mobile, you can also open Settings → Community plugins → folder icon / verify community plugins are enabled.)*
-
-### Enable the Plugin in Obsidian
-1. Open Obsidian and open your vault.
-2. Go to **Settings → Community plugins**.
-3. If Restricted mode is on, click **Turn on community plugins**.
-4. Find **One-Tap Drive Sync** in the Installed plugins list and toggle it **On**.
+> **How to Check It Worked:** You see your new client listed under **Clients**, and you have both your **Client ID** and **Client Secret** copied down.
 
 ---
 
-## Part 3: Sign In with Gmail
+## Part 2: Install and Connect on Your Computer (Linux / Windows / macOS)
 
-1. On first launch, the **Connect Google Drive** onboarding modal opens automatically (or open **Settings → One-Tap Drive Sync → Sign in with Google**).
-2. Paste your **Google OAuth Client ID** and **Google OAuth Client Secret**.
-   - *(These credentials and your OAuth tokens are stored strictly in device-local `window.localStorage`, never inside your vault files or `data.json`.)*
-3. Click **Sign in with Google**.
-4. A verification code (for example, `ABCD-EFGH`) will appear. Click **Copy Code & Open Google Sign-In**.
-5. In the browser tab that opens (`https://www.google.com/device`), paste the code, choose your Gmail account, and approve the `drive.file` permission.
-   - *(If Google shows the "Google hasn't verified this app" screen for your personal project, click **Advanced → Go to One-Tap Drive Sync (unsafe)** → **Continue**.)*
-6. Return to Obsidian—the plugin automatically finishes signing in and creates `ObsidianSync/<VaultName>/` in your Google Drive along with a `_READ_ME.txt` notice.
+### Step 1 — Download the 3 Plugin Files
+1. Open [https://github.com/skntrl/one-tap-google-drive-sync/releases/latest](https://github.com/skntrl/one-tap-google-drive-sync/releases/latest).
+2. Download these **3 exact files**:
+   - `main.js`
+   - `manifest.json`
+   - `styles.css`
 
-### Important Note About `drive.file` Isolation
-Because the plugin uses only the `drive.file` scope, it can **only see files and folders it created itself**. Files you manually upload or drag-and-drop into `ObsidianSync/<VaultName>/` via the Google Drive website or Google Drive mobile app will **not** appear in Obsidian.
+> **How to Check It Worked:** You see `main.js`, `manifest.json`, and `styles.css` inside your computer's **Downloads** folder.
 
 ---
 
-## Part 4: Daily Usage & Conflict Resolution
+### Step 2 — Put the 3 Files into Your Vault's Hidden `.obsidian` Folder
+1. Find where your Obsidian vault lives on your computer:
+   - Open Obsidian → click the **vault switcher icon** (bottom-left) → **Manage vaults...** → look at the folder path shown under your vault name.
+   - **Quick shortcut:** Inside Obsidian, open **Settings → Community plugins**, and click the tiny **folder icon** next to **Installed plugins**—that opens your `.obsidian/plugins/` folder automatically!
+2. If you are opening the vault folder manually in your file manager, show hidden folders so you can see `.obsidian`:
+   - **Linux:** press `Ctrl + H`
+   - **Windows:** click **View → Show → Hidden items** (or press `Ctrl + H` in supported file managers)
+   - **macOS:** press `Cmd + Shift + .` (Command + Shift + Period)
+3. Inside `.obsidian/plugins/`, create a new folder named **exactly**:
+   ```text
+   one-tap-drive-sync
+   ```
+4. Copy `main.js`, `manifest.json`, and `styles.css` **directly inside** that folder:
+   ```text
+   <YourVaultFolder>/.obsidian/plugins/one-tap-drive-sync/
+   ├── main.js
+   ├── manifest.json
+   └── styles.css
+   ```
+   > **Watch out!** Do **not** put them inside an extra nested folder (like `one-tap-drive-sync/one-tap-drive-sync/main.js`). The 3 files must sit directly inside `one-tap-drive-sync/`.
 
-- **Startup Sync Gate:** Whenever you open Obsidian while signed in, editors lock briefly read-only while checking Google Drive deltas (`changes.list`). If you are offline or the check exceeds 8 seconds, click **Continue Offline** to edit immediately; offline edits are flagged for a full 3-way check next time you sync.
-- **One-Tap Sync Button:** Click the cloud icon in the left ribbon (or bottom toolbar on mobile), or run **Sync Now** from the Command Palette:
-  - **Cloud + Check:** Synced
-  - **Spinning Arrows:** Syncing
-  - **Amber Dot:** Unsynced local changes
-  - **Cloud Slash:** Offline
-  - **Warning Badge + Count:** Unresolved conflict(s) pending review
-- **Desktop Close Guard:** Closing Obsidian desktop with unsaved/unsynced changes automatically pauses closing, flushes open editors, pushes changes to Drive, and closes cleanly once synced (with **Close Anyway (Skip Sync)** and **Cancel** buttons always available).
-- **Version History & Conflict Diff Modal:** Right-click any file (**View Drive Version History**), click the conflict badge, or run **View Drive Version History** from the Command Palette to inspect the chronological timeline, view color-coded line diffs against the common ancestor, and choose **Keep Local**, **Keep Remote**, **Restore Selected Version**, or **Manual Merge**.
-
----
-
-## Part 5: Switching Gmail Accounts Later
-
-Your notes and `.sync-history/` version history are completely decoupled from your Google account:
-
-1. Open **Settings → One-Tap Drive Sync**.
-2. Click **Switch Google Account**.
-   - This clears only your device-local OAuth tokens, Drive `fileId` mappings, and `startPageToken`.
-   - **Zero local notes and zero `.sync-history/` snapshots are deleted.**
-3. *(Optional)* If you created a new Google Cloud project under your new Gmail, update your **Client ID** and **Client Secret** in the modal; otherwise keep your existing credentials.
-4. Click **Sign in with Google** and authorize with your new Gmail account.
-5. Click **Sync Now** on your primary device—`ObsidianSync/<VaultName>/` is created cleanly in the new Google Drive and all notes plus `.sync-history/` are uploaded.
-6. On your **secondary devices** (laptop, phone, tablet):
-   - Open **Settings → One-Tap Drive Sync → Switch Google Account** and sign into the same new Gmail account.
-   - Click **Sync Now**. Unchanged local files match the new Drive files by **SHA-256 hash** and link cleanly without creating duplicates!
+> **How to Check It Worked:** Opening `<YourVaultFolder>/.obsidian/plugins/one-tap-drive-sync/` shows all 3 files sitting right next to each other.
 
 ---
 
-## Building From Source (Developers)
+### Step 3 — Turn On the Plugin & Sign In
+1. In Obsidian, open **Settings → Community plugins**.
+2. Click **Turn on community plugins** (turns off **Restricted mode**).
+3. Click the **Reload plugins** button (circular arrow icon next to **Installed plugins**).
+4. Find **One-Tap Google Drive Sync** and switch its toggle **ON**.
+5. The sign-in window opens automatically (or open **Settings → One-Tap Google Drive Sync**).
+6. Paste your **Client ID** and **Client Secret**, then click **Sign in with Google**.
+7. A short code appears! Click **Copy Code & Open google.com/device** (or open [https://www.google.com/device](https://www.google.com/device) in your browser).
+8. Paste the code, pick your Gmail account, and if Google shows *"Google hasn't verified this app"*, click **Advanced** (bottom-left) → **Go to One-Tap Google Drive Sync** → **Continue**.
+9. Go back to Obsidian (it finishes signing in automatically) and press the cloud **Sync** button on the left ribbon!
 
-```bash
-npm install
-npm test
-npm run build
-```
+> **How to Check It Worked:** Open [drive.google.com](https://drive.google.com) in your browser. You should see a new folder called **`ObsidianSync/<YourVaultName>`** containing your notes and a `_READ_ME.txt` file!
 
-This runs the Vitest unit test suite, verifies TypeScript types with zero errors, and compiles the production `main.js` bundle via `esbuild`.
+---
+
+## Part 3: Install and Connect on Your Android Phone (and iPhone/iPad)
+
+> ### Important Rule First!
+> Make sure the vault on your phone has the **EXACT SAME NAME** (same spelling and same capital letters!) as the vault on your computer—for example, `MyNotes` and `MyNotes`, **not** `MyNotes` and `mynotes`. That way both devices connect to the same `ObsidianSync/<YourVaultName>/` folder in Google Drive.
+
+### Step 1 — Download the 3 Files on Your Phone
+1. Open [https://github.com/skntrl/one-tap-google-drive-sync/releases/latest](https://github.com/skntrl/one-tap-google-drive-sync/releases/latest) in your phone's browser (Chrome, Firefox, Safari).
+2. Tap and download `main.js`, `manifest.json`, and `styles.css`.
+
+> **How to Check It Worked:** All 3 files appear in your phone's **Downloads** folder.
+
+---
+
+### Step 2 — Move the 3 Files into `.obsidian/plugins/one-tap-drive-sync/`
+- **On Android:** Google's built-in **Files** app hides folders starting with a dot like `.obsidian`.
+  1. Install **Material Files** (free, open source on Play Store / F-Droid) or open **Samsung My Files** and turn ON **Show hidden system files** in its settings.
+  2. Open your phone's Obsidian vault folder (for example `Documents/MyNotes/`).
+  3. Open `.obsidian` → `plugins` (create `plugins` if needed) → create a folder named `one-tap-drive-sync`.
+  4. Move `main.js`, `manifest.json`, and `styles.css` directly into `<YourPhoneVault>/.obsidian/plugins/one-tap-drive-sync/`.
+- **On iPhone / iPad:** Open the Apple **Files** app → **On My iPhone/iPad → Obsidian → `<YourVaultName>` → `.obsidian` → `plugins`**, create `one-tap-drive-sync`, and move the 3 files inside.
+
+> **How to Check It Worked:** Inside `<YourPhoneVault>/.obsidian/plugins/one-tap-drive-sync/`, you can see `main.js`, `manifest.json`, and `styles.css`.
+
+---
+
+### Step 3 — Enable & Sign In on Mobile
+1. Open the Obsidian app on your phone and open your vault (same exact name as your computer!).
+2. Tap **Settings** (gear icon) → **Community plugins**.
+3. Turn off **Restricted mode** (**Turn on community plugins**), then tap the **Reload plugins** button.
+4. Toggle **One-Tap Google Drive Sync** **ON**.
+5. Paste the **exact same Client ID and Client Secret** you used on your computer, tap **Sign in with Google**, tap **Copy Code & Open google.com/device**, paste the code at [https://www.google.com/device](https://www.google.com/device), and click **Advanced → Go to One-Tap Google Drive Sync → Continue**.
+6. Return to Obsidian and tap the **Sync** button!
+
+> **How to Check It Worked:** Your notes from your computer appear inside Obsidian on your phone within seconds!
+
+---
+
+## Part 4: Everyday Features & Switching Gmail Accounts Later
+
+Once you're set up, syncing works quietly in the background:
+
+1. **Automatic Sync When Opening Obsidian (+ Continue Offline):**
+   - Every time you open Obsidian, it quickly checks Google Drive for changes before letting you edit stale notes.
+   - If you have no internet (like on a plane or train) or it takes longer than 8 seconds, a **Continue Offline** button appears so you are never locked out of your notes. Any offline edits are checked cleanly the next time you sync online.
+2. **One-Tap Sync Button Anytime:**
+   - Tap the cloud icon in the sidebar/ribbon (or run **Sync Now** from the Command Palette) anytime:
+     - **Cloud + Check:** Everything is synced
+     - **Spinning Arrows:** Syncing right now
+     - **Amber Dot:** You have local edits waiting to sync
+     - **Cloud Slash:** Offline
+     - **Warning Badge + Number:** A conflict needs your attention
+3. **Desktop Red `✕` Close Guard:**
+   - On Windows, Linux, and macOS, if you click the red **`✕`** close button while you still have unsynced edits, Obsidian pauses closing, saves your open notes, pushes them to Google Drive automatically, and closes cleanly once synced! (**Close Anyway (Skip Sync)** and **Cancel** buttons are always right there if you're offline.)
+4. **View Old Versions & Resolve Conflicts Anytime:**
+   - Right-click any note and pick **View Drive Version History** (or click the conflict warning badge). Every revision is compressed in `.sync-history/` right inside your vault. You can compare color-coded line diffs and pick **Keep Local**, **Keep Remote**, **Restore Selected Version**, or **Manual Merge**.
+5. **Switch to a New Gmail Account Later:**
+   - Open **Settings → One-Tap Google Drive Sync → Switch Google Account**.
+   - This clears only your local login token and Drive links—**zero notes and zero `.sync-history/` versions are deleted**. Sign in with your new Gmail, tap **Sync**, and on your other devices switch to the same new Gmail too (unchanged notes link by SHA-256 hash without duplicating!).
+
+> **How to Check It Worked:** Edit a note on your phone, tap **Sync**, then open Obsidian on your computer—your phone's edit appears automatically, and right-clicking the note → **View Drive Version History** shows the saved revision!
+
+---
+
+## Part 5: Quick Fixes ("If Something Goes Wrong")
+
+| Problem | Why It Happens & How to Fix It |
+| --- | --- |
+| **`invalid_client` error right after creating Google keys** | Google Cloud takes up to **5 minutes** to activate a brand-new OAuth Client ID and Client Secret. Wait 5 minutes, double-check there are no extra spaces when pasting, and click **Sign in with Google** again. |
+| **Plugin doesn't show up in Obsidian → Community plugins** | One of the 3 files is missing or nested inside an extra folder. Make sure `main.js`, `manifest.json`, and `styles.css` sit **directly** inside `<Vault>/.obsidian/plugins/one-tap-drive-sync/` and click **Reload plugins**. |
+| **Computer and phone created two separate folders in Google Drive** | Your vault names had different spelling or capital letters (for example, `MyNotes` vs `mynotes`). Rename one vault so both devices match **letter-for-letter**, then tap **Sync**. |
+| **Files I dragged into `ObsidianSync/` on drive.google.com don't appear in Obsidian** | This is expected! Because of the privacy-protecting `drive.file` permission, the plugin can **only** see files created by the plugin itself—never files uploaded manually via the Google Drive website. Always put files inside your Obsidian vault folder so the plugin uploads them. |

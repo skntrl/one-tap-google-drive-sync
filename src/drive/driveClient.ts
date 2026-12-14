@@ -134,10 +134,10 @@ export function extractDriveSha256(resource: DriveFileResource): string | null {
 }
 
 const READ_ME_CONTENT = [
-  'One-Tap Drive Sync — Isolated Vault Folder',
-  '=========================================',
+  'One-Tap Google Drive Sync — Isolated Vault Folder',
+  '================================================',
   '',
-  'This folder is managed automatically by the One-Tap Drive Sync plugin for Obsidian.',
+  'This folder is managed automatically by the One-Tap Google Drive Sync plugin for Obsidian.',
   '',
   'IMPORTANT PRIVACY & ISOLATION NOTICE:',
   'This plugin uses Google Drive\'s privacy-preserving `drive.file` OAuth scope.',

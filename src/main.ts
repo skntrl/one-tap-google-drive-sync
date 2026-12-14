@@ -183,7 +183,7 @@ export default class OneTapDriveSyncPlugin extends Plugin {
   }
 
   private setupRibbonAndStatusBar(): void {
-    this.ribbonEl = this.addRibbonIcon('otds-cloud-check', 'One-Tap Drive Sync', () => {
+    this.ribbonEl = this.addRibbonIcon('otds-cloud-check', 'One-Tap Google Drive Sync', () => {
       void this.handleOneTapSyncClick();
     });
     this.ribbonEl.addClass('otds-ribbon-btn');
@@ -709,34 +709,34 @@ export default class OneTapDriveSyncPlugin extends Plugin {
       this.ribbonEl.addClass(`otds-state-${snapshot.state}`);
 
       let iconId = 'otds-cloud-check';
-      let tooltip = 'One-Tap Drive Sync: Synced';
+      let tooltip = 'One-Tap Google Drive Sync: Synced';
 
       switch (snapshot.state) {
         case 'syncing':
           iconId = 'otds-cloud-sync';
-          tooltip = snapshot.progressMessage || 'One-Tap Drive Sync: Syncing...';
+          tooltip = snapshot.progressMessage || 'One-Tap Google Drive Sync: Syncing...';
           break;
         case 'dirty':
           iconId = 'otds-cloud-dirty';
-          tooltip = 'One-Tap Drive Sync: Unsynced local changes (Click to sync)';
+          tooltip = 'One-Tap Google Drive Sync: Unsynced local changes (Click to sync)';
           break;
         case 'offline':
           iconId = 'otds-cloud-offline';
-          tooltip = 'One-Tap Drive Sync: Offline';
+          tooltip = 'One-Tap Google Drive Sync: Offline';
           break;
         case 'conflict':
           iconId = 'otds-cloud-conflict';
-          tooltip = `One-Tap Drive Sync: ${snapshot.conflictCount} unresolved conflict(s)`;
+          tooltip = `One-Tap Google Drive Sync: ${snapshot.conflictCount} unresolved conflict(s)`;
           break;
         case 'unauthenticated':
           iconId = 'otds-cloud-offline';
-          tooltip = 'One-Tap Drive Sync: Sign in to Google Drive';
+          tooltip = 'One-Tap Google Drive Sync: Sign in to Google Drive';
           break;
         default:
           iconId = 'otds-cloud-check';
           tooltip = snapshot.lastSyncAt
-            ? `One-Tap Drive Sync: Synced (${new Date(snapshot.lastSyncAt).toLocaleTimeString()})`
-            : 'One-Tap Drive Sync: Synced';
+            ? `One-Tap Google Drive Sync: Synced (${new Date(snapshot.lastSyncAt).toLocaleTimeString()})`
+            : 'One-Tap Google Drive Sync: Synced';
           break;
       }
 

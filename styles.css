@@ -68,7 +68,7 @@
 
 .otds-info-banner {
   padding: 10px 12px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   border-radius: 6px;
   background-color: var(--background-secondary);
   border-left: 3px solid var(--interactive-accent);
@@ -77,6 +77,29 @@
 .otds-info-banner p {
   margin: 0;
   font-size: var(--font-ui-small);
+}
+
+.otds-vault-reminder {
+  padding: 8px 12px;
+  margin-bottom: 14px;
+  border-radius: 6px;
+  font-size: var(--font-ui-smaller);
+  background-color: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.otds-bold {
+  font-weight: 700;
+}
+
+.otds-tip-box {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: var(--font-ui-smaller);
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  color: var(--text-normal);
 }
 
 .otds-device-code-box {

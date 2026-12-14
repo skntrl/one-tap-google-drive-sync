@@ -32,7 +32,7 @@ export class OneTapDriveSyncSettingTab extends PluginSettingTab {
     const { containerEl } = this;
     containerEl.empty();
 
-    containerEl.createEl('h2', { text: 'One-Tap Drive Sync Settings' });
+    containerEl.createEl('h2', { text: 'One-Tap Google Drive Sync Settings' });
 
     const syncState = this.store.getSyncState();
     const creds = this.auth.getCredentials() ?? { clientId: '', clientSecret: '' };
@@ -41,6 +41,19 @@ export class OneTapDriveSyncSettingTab extends PluginSettingTab {
 
     // Account & Connection Section
     containerEl.createEl('h3', { text: 'Google Drive Account & OAuth Credentials' });
+
+    const helperNote = containerEl.createDiv({ cls: 'otds-info-banner' });
+    helperNote.createEl('p', {
+      text: "Create a free 'TVs and Limited Input devices' OAuth client in Google Cloud Console—no credit card or domain needed.",
+    });
+
+    const vaultReminder = containerEl.createDiv({ cls: 'otds-vault-reminder' });
+    vaultReminder.createEl('strong', { text: 'Vault Name Rule: ' });
+    vaultReminder.appendText(
+      `Every device must use the exact same Obsidian vault name (including capital letters) so they connect to `
+    );
+    vaultReminder.createEl('code', { text: driveFolder });
+    vaultReminder.appendText(' in Google Drive.');
 
     const hasExistingSessionData = Boolean(
       creds.clientId && creds.clientSecret && (syncState.lastSyncAt || Object.keys(syncState.manifest).length > 0)

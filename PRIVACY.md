@@ -1,5 +1,8 @@
 # Privacy Policy — One-Tap Google Drive Sync
 
-1. **Zero Data Collection:** This plugin runs entirely on your local device. The developer operates no servers and collects no telemetry, analytics, or personal data.
-2. **Google Drive Scope Isolation:** The plugin requests only the `https://www.googleapis.com/auth/drive.file` scope, restricting access strictly to the dedicated `ObsidianSync/` folder created by the plugin. It cannot read or modify any other files in your Google Drive.
-3. **Local Credential Storage:** OAuth tokens and credentials are stored locally on your device and are transmitted directly to official Google API endpoints (`oauth2.googleapis.com` and `www.googleapis.com`).
+**One-Tap Google Drive Sync** (`id: one-tap-drive-sync`) is a 100% open-source, zero-server Obsidian Community Plugin.
+
+- **No developer servers:** The plugin has no backend servers, analytics, ads, or telemetry. Every network request goes directly from your device to Google's official endpoints (`oauth2.googleapis.com` and `www.googleapis.com`).
+- **Your own credentials:** You create and control your own free Google Cloud OAuth Client ID and Client Secret.
+- **Minimal Drive permission (`drive.file`):** The plugin requests only the `https://www.googleapis.com/auth/drive.file` scope. It can only read, write, and sync files inside the `ObsidianSync/<VaultName>/` folder it creates—it cannot see or access any other files in your Google Drive.
+- **Device-local storage:** Your OAuth Client ID, Client Secret, access/refresh tokens, and Drive file ID mappings are stored locally on your device in Obsidian's `window.localStorage` and are never uploaded or shared with third parties.

@@ -1,6 +1,7 @@
 import { App, Modal, Notice, Setting } from 'obsidian';
 import { AuthCancelledError, DeviceAuthService, getVerificationUrl } from '../auth/deviceAuth';
 import { DeviceCodeResponse } from '../types';
+import { DRIVE_ROOT_FOLDER, sanitizeDriveFolderName } from '../utils/paths';
 
 export interface OnboardingModalOptions {
   isAccountSwitch?: boolean;
@@ -36,8 +37,10 @@ export class OnboardingModal extends Modal {
 
     const heading = this.options.isAccountSwitch
       ? 'Switch Google Account'
-      : 'Connect Google Drive (One-Tap Drive Sync)';
+      : 'One-Tap Google Drive Sync — Setup & Sign-In';
     contentEl.createEl('h2', { text: heading });
+
+    const vaultFolder = `${DRIVE_ROOT_FOLDER}/${sanitizeDriveFolderName(this.app.vault.getName())}/`;
 
     const intro = contentEl.createDiv({ cls: 'otds-info-banner' });
     intro.createEl('p', {
@@ -45,8 +48,16 @@ export class OnboardingModal extends Modal {
         ? this.options.reasonMessage
         : this.options.isAccountSwitch
           ? 'Your local notes and .sync-history/ are untouched. Enter your OAuth credentials (if using a new Google Cloud project) and sign in with your new Google account.'
-          : '100% free, zero-server sync using your own Google Cloud OAuth credentials (type "TVs and Limited Input devices") and the isolated drive.file scope (ObsidianSync/<VaultName>/).',
+          : "Create a free 'TVs and Limited Input devices' OAuth client in Google Cloud Console—no credit card or domain needed.",
     });
+
+    const vaultNotice = contentEl.createDiv({ cls: 'otds-vault-reminder' });
+    vaultNotice.createSpan({ text: 'Important: ' }).addClass('otds-bold');
+    vaultNotice.appendText(
+      `Every device must use the exact same Obsidian vault name (including capital letters) so they connect to the same `
+    );
+    vaultNotice.createEl('code', { text: vaultFolder });
+    vaultNotice.appendText(' folder in Google Drive.');
 
     const formWrap = contentEl.createDiv({ cls: 'otds-section' });
 
@@ -190,7 +201,7 @@ export class OnboardingModal extends Modal {
 
     const btnRow = this.codeSectionEl.createDiv({ cls: 'otds-actions-row' });
     const openBtn = btnRow.createEl('button', {
-      text: 'Copy Code & Open Google Sign-In',
+      text: 'Copy Code & Open google.com/device',
       cls: 'mod-cta',
     });
     openBtn.addEventListener('click', async () => {
@@ -217,10 +228,14 @@ export class OnboardingModal extends Modal {
       cls: 'otds-muted-small',
     });
 
-    this.codeSectionEl.createEl('div', {
-      text: 'Tip: If Google displays "Google hasn\'t verified this app", click Advanced → Go to [Your App Name] to approve your own Google Cloud project.',
-      cls: 'otds-muted-small',
-    });
+    const tipEl = this.codeSectionEl.createDiv({ cls: 'otds-tip-box' });
+    tipEl.appendText('If Google shows "Google hasn\'t verified this app", click ');
+    tipEl.createEl('strong', { text: 'Advanced' });
+    tipEl.appendText(' (bottom-left) → ');
+    tipEl.createEl('strong', { text: 'Go to One-Tap Google Drive Sync' });
+    tipEl.appendText(' → ');
+    tipEl.createEl('strong', { text: 'Continue' });
+    tipEl.appendText('.');
   }
 
   onClose(): void {
