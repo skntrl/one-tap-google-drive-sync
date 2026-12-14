@@ -26,23 +26,11 @@ Think of this step like making your own private house key for Google Drive so no
 
 ---
 
-### Step 2 — Set Audience to "In Production" (Stops Weekly Logouts)
+### Step 2 — Fill Out Branding (No Custom Domain Needed)
 1. Click the **☰** menu at the top-left (or use the top search bar) and go to **Google Auth Platform → Overview**.
    - If you see a **"Get started"** button, click it, type `One-Tap Google Drive Sync` for App name, choose your Gmail, pick **External**, enter your Gmail for Contact Information, agree, and click **Create**.
-2. In the left sidebar under **Google Auth Platform**, click **Audience**.
-3. Make sure **User type** is set to **External** and save if asked.
-4. Under **Publishing status**, click **Publish app** and confirm.
-5. **Publishing status** should now say **In production**.
-
-> **Why we do this:** If you leave it in "Testing", Google logs you out every 7 days. Switching to **In production** stops those weekly logouts—and because this key is only for you, you do **not** need to verify your brand!
-
-> **How to Check It Worked:** Under **Audience → Publishing status**, you see **In production**.
-
----
-
-### Step 3 — Fill Out Branding (No Custom Domain Needed)
-1. In the left sidebar under **Google Auth Platform**, click **Branding**.
-2. Fill in these fields:
+2. In the left sidebar under **Google Auth Platform**, click **Branding**.
+3. Fill in these fields:
    - **App name:** `One-Tap Google Drive Sync`
    - **User support email:** pick your Gmail address from the dropdown.
    - **App logo:** **Leave this completely blank** (do not upload an image).
@@ -58,10 +46,22 @@ Think of this step like making your own private house key for Google Drive so no
      *(Or your own fork's `PRIVACY.md` link.)*
    - **Authorized domains:** click **+ Add domain**, type `github.com`, and press Enter.
    - **Developer contact information** (at the bottom): type your Gmail address.
-3. Click **Save** at the bottom.
-4. **Ignore the box on the right** that says *"Your branding needs to be verified before it can be shown to users"* and **do NOT click `Verify branding`**.
+4. Click **Save** at the bottom.
+5. **Ignore the box on the right** that says *"Your branding needs to be verified before it can be shown to users"* and **do NOT click `Verify branding`**.
 
 > **How to Check It Worked:** You see a green "Saved" message (or **Save** becomes grayed out) with zero red errors on the page.
+
+---
+
+### Step 3 — Set Audience to "In Production" (Stops Weekly Logouts)
+1. In the left sidebar under **Google Auth Platform**, click **Audience**.
+2. Make sure **User type** is set to **External** and save if asked.
+3. Under **Publishing status**, click **Publish app** and confirm.
+4. **Publishing status** should now say **In production**.
+
+> **Why we do this:** If you leave it in "Testing", Google logs you out every 7 days. Switching to **In production** stops those weekly logouts—and because this key is only for you, you do **not** need to verify your brand!
+
+> **How to Check It Worked:** Under **Audience → Publishing status**, you see **In production**.
 
 ---
 
@@ -69,6 +69,7 @@ Think of this step like making your own private house key for Google Drive so no
 1. In the left sidebar under **Google Auth Platform**, click **Data Access**.
 2. Click **Add or remove scopes**.
 3. In the filter box, type `drive.file`.
+   - *Tip: If `drive.file` does not appear when you type it in the filter box, refresh the browser page once so Google loads the newly enabled Drive API scopes.*
 4. Check **ONLY** the box for:
    - `https://www.googleapis.com/auth/drive.file` (*"See, edit, create, and delete only the specific Google Drive files you use with this app"*).
    - **Do NOT check** any other Drive permission (`drive`, `drive.readonly`, or `drive.metadata`).
@@ -142,7 +143,7 @@ Think of this step like making your own private house key for Google Drive so no
 5. The sign-in window opens automatically (or open **Settings → One-Tap Google Drive Sync**).
 6. Paste your **Client ID** and **Client Secret**, then click **Sign in with Google**.
 7. A short code appears! Click **Copy Code & Open google.com/device** (or open [https://www.google.com/device](https://www.google.com/device) in your browser).
-8. Paste the code, pick your Gmail account, and if Google shows *"Google hasn't verified this app"*, click **Advanced** (bottom-left) → **Go to One-Tap Google Drive Sync** → **Continue**.
+8. Paste the code, pick your Gmail account, and if Google shows *"Google hasn't verified this app"*, click **Advanced** (bottom-left) → **Go to One-Tap Drive Sync (unsafe)** → **Continue** (Google labels all personal unverified projects 'unsafe' by default—this is normal because you created this key yourself).
 9. Go back to Obsidian (it finishes signing in automatically) and press the cloud **Sync** button on the left ribbon!
 
 > **How to Check It Worked:** Open [drive.google.com](https://drive.google.com) in your browser. You should see a new folder called **`ObsidianSync/<YourVaultName>`** containing your notes and a `_READ_ME.txt` file!
@@ -154,33 +155,46 @@ Think of this step like making your own private house key for Google Drive so no
 > ### Important Rule First!
 > Make sure the vault on your phone has the **EXACT SAME NAME** (same spelling and same capital letters!) as the vault on your computer—for example, `MyNotes` and `MyNotes`, **not** `MyNotes` and `mynotes`. That way both devices connect to the same `ObsidianSync/<YourVaultName>/` folder in Google Drive.
 
-### Step 1 — Download the 3 Files on Your Phone
-1. Open [https://github.com/skntrl/one-tap-google-drive-sync/releases/latest](https://github.com/skntrl/one-tap-google-drive-sync/releases/latest) in your phone's browser (Chrome, Firefox, Safari).
-2. Tap and download `main.js`, `manifest.json`, and `styles.css`.
+### Step 1 — Create an Empty Vault in Obsidian on Your Phone First
+1. Open the Obsidian app on your phone.
+2. Tap **Create new vault**.
+3. Type the **exact same vault name** (matching capital letters, e.g., `MyNotes`) as your computer vault.
+4. Choose **Device storage** (or a local folder on your phone) and tap **Create**.
+   - Doing this first makes Obsidian create both your vault folder and the hidden `.obsidian` folder automatically!
 
-> **How to Check It Worked:** All 3 files appear in your phone's **Downloads** folder.
+> **How to Check It Worked:** Your new empty vault opens in Obsidian on your phone with the exact same name as your computer vault.
 
 ---
 
-### Step 2 — Move the 3 Files into `.obsidian/plugins/one-tap-drive-sync/`
+### Step 2 — Download the 3 Plugin Files on Your Phone
+1. Open [https://github.com/skntrl/one-tap-google-drive-sync/releases/latest](https://github.com/skntrl/one-tap-google-drive-sync/releases/latest) in your phone's browser (Chrome, Firefox, Safari).
+2. Tap and download `main.js`, `manifest.json`, and `styles.css`.
+3. Check the filenames in your downloads—make sure your browser did **not** add `.txt` to the end (if you see `manifest.json.txt` or `main.js.txt`, rename it back to `manifest.json` or `main.js`).
+
+> **How to Check It Worked:** All 3 files appear in your phone's **Downloads** folder with exact names `main.js`, `manifest.json`, and `styles.css`.
+
+---
+
+### Step 3 — Move the 3 Files into `.obsidian/plugins/one-tap-drive-sync/`
 - **On Android:** Google's built-in **Files** app hides folders starting with a dot like `.obsidian`.
   1. Install **Material Files** (free, open source on Play Store / F-Droid) or open **Samsung My Files** and turn ON **Show hidden system files** in its settings.
   2. Open your phone's Obsidian vault folder (for example `Documents/MyNotes/`).
   3. Open `.obsidian` → `plugins` (create `plugins` if needed) → create a folder named `one-tap-drive-sync`.
   4. Move `main.js`, `manifest.json`, and `styles.css` directly into `<YourPhoneVault>/.obsidian/plugins/one-tap-drive-sync/`.
-- **On iPhone / iPad:** Open the Apple **Files** app → **On My iPhone/iPad → Obsidian → `<YourVaultName>` → `.obsidian` → `plugins`**, create `one-tap-drive-sync`, and move the 3 files inside.
+- **On iPhone / iPad:** Apple's built-in **Files** app can hide dot-folders like `.obsidian`, so copy the 3 files into `<YourVaultName>/.obsidian/plugins/one-tap-drive-sync/` using a computer/Mac Finder (via USB cable) or a third-party iOS file manager app that displays hidden dot-folders.
 
 > **How to Check It Worked:** Inside `<YourPhoneVault>/.obsidian/plugins/one-tap-drive-sync/`, you can see `main.js`, `manifest.json`, and `styles.css`.
 
 ---
 
-### Step 3 — Enable & Sign In on Mobile
+### Step 4 — Enable & Sign In on Mobile
 1. Open the Obsidian app on your phone and open your vault (same exact name as your computer!).
 2. Tap **Settings** (gear icon) → **Community plugins**.
 3. Turn off **Restricted mode** (**Turn on community plugins**), then tap the **Reload plugins** button.
 4. Toggle **One-Tap Google Drive Sync** **ON**.
-5. Paste the **exact same Client ID and Client Secret** you used on your computer, tap **Sign in with Google**, tap **Copy Code & Open google.com/device**, paste the code at [https://www.google.com/device](https://www.google.com/device), and click **Advanced → Go to One-Tap Google Drive Sync → Continue**.
-6. Return to Obsidian and tap the **Sync** button!
+5. Paste the **exact same Client ID and Client Secret** you used on your computer, tap **Sign in with Google**, tap **Copy Code & Open google.com/device**, and paste the code at [https://www.google.com/device](https://www.google.com/device).
+6. If Google shows *"Google hasn't verified this app"*, click **Advanced** (bottom-left) → **Go to One-Tap Drive Sync (unsafe)** → **Continue** (Google labels all personal unverified projects 'unsafe' by default—this is normal because you created this key yourself).
+7. Return to Obsidian and tap the **Sync** button!
 
 > **How to Check It Worked:** Your notes from your computer appear inside Obsidian on your phone within seconds!
 
@@ -216,6 +230,7 @@ Once you're set up, syncing works quietly in the background:
 
 | Problem | Why It Happens & How to Fix It |
 | --- | --- |
+| **`Access blocked: This app has not completed the Google verification process`** | Either **Publishing status** is still set to **Testing** instead of **In production** (Part 1 Step 3), or an extra sensitive scope was checked under **Data Access** instead of **only** `.../auth/drive.file` (Part 1 Step 4). Fix both in Google Auth Platform, click **Save**, and try signing in again. |
 | **`invalid_client` error right after creating Google keys** | Google Cloud takes up to **5 minutes** to activate a brand-new OAuth Client ID and Client Secret. Wait 5 minutes, double-check there are no extra spaces when pasting, and click **Sign in with Google** again. |
 | **Plugin doesn't show up in Obsidian → Community plugins** | One of the 3 files is missing or nested inside an extra folder. Make sure `main.js`, `manifest.json`, and `styles.css` sit **directly** inside `<Vault>/.obsidian/plugins/one-tap-drive-sync/` and click **Reload plugins**. |
 | **Computer and phone created two separate folders in Google Drive** | Your vault names had different spelling or capital letters (for example, `MyNotes` vs `mynotes`). Rename one vault so both devices match **letter-for-letter**, then tap **Sync**. |
